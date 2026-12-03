@@ -331,7 +331,7 @@ coc:'<path d="M18 12v9a3 3 0 0 0 6 0v-9M21 21v13M30 12c-2.5 3-2.5 7 0 9v13"/>',
 ban:'<path d="M15 24h18v2a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6zM18 24v-8a3 3 0 0 1 5-2"/>',
 jun:'<path d="M14 21h20v7H14zM18 21v-4M24 21v-4M30 21v-4M18 28v4M24 28v4M30 28v4"/>',
 app:'<path d="M19 11h10a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2zM21 18h6M21 23h6M21 28h3"/>'};
-const inc=[['luz','Luz','Incluida en tu renta, sin recibos aparte.'],['wifi','Internet','Conectado desde el primer día.'],['limp','Limpieza','Áreas comunes y baños siempre limpios.'],['coc','Cocina','Para tu café, tu comida y la plática del día.'],['ban','Baños','Compartidos y bien cuidados.'],['jun','Sala de juntas','3 horas al mes incluidas; si necesitas más, se agendan aparte.'],['app','App con IA para tu agenda','Incluida para inquilinos de enjambre.']];
+const inc=[['luz','Luz','Incluida en tu renta, sin recibos aparte.'],['wifi','Internet','Conectado desde el primer día.'],['limp','Limpieza','Áreas comunes y baños siempre limpios.'],['coc','Cocina','Para tu café, tu comida y la plática del día.'],['ban','Baños','Compartidos y bien cuidados.'],['jun','Sala de juntas','3 horas al mes incluidas; si necesitas más, se agendan aparte.']];
 document.getElementById('rows').innerHTML=inc.map(([k,t,p])=>`<div class="row"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${HX}${ic[k]}</svg><h3>${t}</h3><p>${p}</p></div>`).join('');
 
 /* oficinas disponibles (datos del sitio de JEGAR) */
