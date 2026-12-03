@@ -138,6 +138,57 @@ input[aria-invalid=true]{border-color:#C2410C}
 .visit .btn{width:100%;margin-top:6px}
 .note{font-size:14px;color:var(--mute)}
 .visit .note b{color:var(--ink)}
+/* panal: rentadas + leyenda */
+.combw{justify-self:center;width:100%;max-width:520px}
+.cell.taken{stroke-dasharray:5 6;opacity:.42!important;cursor:default}
+.ready .cnum.taken{opacity:.3}
+.cell{pointer-events:all}.you{pointer-events:none}.cell:not(.taken){cursor:pointer}
+.legend{display:flex;gap:8px 20px;justify-content:center;flex-wrap:wrap;margin:14px 0 0;font-size:14px;font-weight:500;color:var(--graph)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border:2px solid var(--graph);border-radius:3px}
+.legend i.t{border-style:dashed;opacity:.5}
+.legend span:last-child{opacity:.65}
+/* galería */
+.galh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.filt{display:inline-flex;background:var(--bg2);border-radius:14px;padding:5px;gap:4px}
+.filt button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:none;color:var(--mute);font:700 15px "DM Sans",sans-serif;cursor:pointer;transition:background-color .2s ease,color .2s ease,transform .16s var(--out)}
+.filt button:active{transform:scale(.97)}
+.filt button[aria-pressed=true]{background:var(--graph);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px;margin-top:44px}
+.card{display:grid;gap:14px;scroll-margin-top:96px}
+.card[hidden]{display:none}
+.ph{position:relative;display:block;width:100%;aspect-ratio:4/4.4;border-radius:16px;overflow:hidden;border:0;padding:0;background:var(--bg2);cursor:zoom-in}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--out)}
+.ph .num{position:absolute;left:12px;top:12px;background:var(--honey);color:var(--graph);font:700 14px "DM Sans",sans-serif;padding:5px 10px;border-radius:9px}
+.card.flash .ph{box-shadow:0 0 0 4px var(--honey)}
+.card .row1{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card h3{font-size:22px}
+.card .pr{font-weight:700;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card .pr small{font-weight:500;color:var(--mute);font-size:14px}
+.card .meta{color:var(--mute);font-size:15px;margin-top:-8px}
+.card .btn{justify-self:start;min-height:44px;font-size:15px;padding:0 16px;border-radius:12px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.planos{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.planos h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.03em}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.plb{border:0;padding:0;background:var(--bg2);border-radius:16px;overflow:hidden;cursor:zoom-in;display:grid;text-align:left;color:var(--ink)}
+.plb img{width:100%;height:auto;display:block;transition:transform .5s var(--out)}
+.plb span{padding:12px 16px;font-weight:700}
+.fach{margin-top:clamp(28px,4vw,48px);border:0;padding:0;border-radius:18px;overflow:hidden;width:100%;aspect-ratio:16/9;cursor:zoom-in;background:var(--bg2);display:block}
+.fach img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;transition:transform .5s var(--out)}
+@media (hover:hover) and (pointer:fine){.ph:hover img,.plb:hover img,.fach:hover img{transform:scale(1.03)}.card .btn:hover{background:var(--graph);color:#fff;box-shadow:none}}
+/* lightbox */
+dialog#lb{border:0;padding:0;background:transparent;max-width:min(92vw,900px);max-height:92vh;overflow:visible}
+dialog#lb::backdrop{background:rgba(20,20,22,.82);backdrop-filter:blur(4px)}
+dialog#lb[open] .lbi{animation:lbin .25s var(--out)}
+@keyframes lbin{from{opacity:0;transform:scale(.96)}}
+.lbi{display:grid;gap:10px}
+#lbimg{max-width:100%;max-height:calc(92vh - 64px);border-radius:14px;display:block;margin:0 auto;background:#222}
+.lbbar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff}
+.lbbar span{display:flex;gap:8px}
+.lbbar button{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font:700 18px "DM Sans",sans-serif;cursor:pointer}
+.lbbar #lbc{font-size:15px}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.planos{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.filt{width:100%}.filt button{flex:1;padding:0 6px}}
 /* footer */
 footer{background:var(--graph);color:#B9BBC0;padding:56px 0 40px}
 footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap}
@@ -156,7 +207,7 @@ footer a{color:#fff}
 <body>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#inicio" aria-label="enjambre, inicio">en<span class="j">ȷ<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/></svg></span>ambre</a>
-  <div class="nl"><a href="#incluye">Qué incluye</a><a href="#oficinas">Oficinas</a><a href="#ubicacion">Ubicación</a>
+  <div class="nl"><a href="#incluye">Qué incluye</a><a href="#disponibles">Oficinas</a><a href="#ubicacion">Ubicación</a>
     <a class="btn sm" data-wa href="#">Cotizar por WhatsApp</a></div>
 </div></nav>
 
@@ -164,23 +215,32 @@ footer a{color:#fff}
 <section class="hero" id="inicio"><div class="wrap">
   <div data-enter>
     <h1>oficinas privadas en coworking, en León</h1>
-    <p class="lead">Rentas tu propia oficina dentro de enjambre y llegas a trabajar: la luz, el internet, la limpieza, la recepción, la cocina y la sala de juntas ya están cubiertos.</p>
+    <p class="lead">Rentas tu propia oficina, de 7 a 28 m², dentro de enjambre y llegas a trabajar: la luz, el internet, la limpieza, la recepción, la cocina y la sala de juntas ya están cubiertos.</p>
     <div class="cta">
       <a class="btn" data-wa href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Cotizar por WhatsApp</a>
       <a class="btn line" href="#visita">Agendar una visita</a>
     </div>
     <div class="fact">
-      <span><svg viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#1E1F22"/></svg>16 oficinas privadas</span>
+      <span><svg viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#1E1F22"/></svg><span id="nfree">12</span>&nbsp;oficinas disponibles</span>
+      <span><svg viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#1E1F22"/></svg>Desde $5,500 al mes</span>
       <span><svg viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#1E1F22"/></svg>Col. La Martinica</span>
-      <span><svg viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#1E1F22"/></svg>Amueblada o sin amueblar</span>
     </div>
   </div>
-  <div class="comb" id="comb" role="img" aria-label="Panal de 16 celdas, una por cada oficina de enjambre; una celda encendida representa tu oficina"></div>
+  <div class="combw"><div class="comb" id="comb" role="img" aria-label="Panal de 16 celdas, una por oficina de enjambre; las rentadas aparecen punteadas"></div><p class="legend"><span><i></i>Disponible</span><span><i class="t"></i>Rentada</span><span>Toca una celda para verla</span></p></div>
 </div></section>
 
 <section class="sec inc" id="incluye"><div class="wrap">
   <div><h2>una renta, todo resuelto</h2><p class="lead">Sin contratos de luz ni de internet, sin buscar quién limpie. Pagas tu oficina y lo demás ya funciona.</p></div>
   <div class="rows" id="rows"></div>
+</div></section>
+
+<section class="sec gal" id="disponibles"><div class="wrap">
+  <div class="galh"><div><h2>oficinas disponibles</h2><p class="lead" style="margin-top:16px">Todas con los servicios incluidos. Los precios son negociables: si tienes una propuesta, platícanosla.</p></div>
+    <div class="filt" role="group" aria-label="Filtrar por planta"><button aria-pressed="true" data-f="">Todas</button><button aria-pressed="false" data-f="Planta baja">Planta baja</button><button aria-pressed="false" data-f="Planta alta">Planta alta</button></div></div>
+  <div class="cards" id="cards"></div>
+  <div class="planos"><h3>así está distribuido</h3>
+    <div class="pl"><button class="plb" data-full="img/san-fernando-303-plano-planta-baja.jpg" data-t="Plano · planta baja"><img src="img/m/san-fernando-303-plano-planta-baja.jpg" alt="Plano de la planta baja de enjambre" loading="lazy" width="600" height="1222"><span>Planta baja</span></button>
+    <button class="plb" data-full="img/san-fernando-303-plano-planta-alta.jpg" data-t="Plano · planta alta"><img src="img/m/san-fernando-303-plano-planta-alta.jpg" alt="Plano de la planta alta de enjambre" loading="lazy" width="600" height="1222"><span>Planta alta</span></button></div></div>
 </div></section>
 
 <section class="sec opt" id="oficinas"><div class="wrap">
@@ -209,6 +269,7 @@ footer a{color:#fff}
       <div><span>Visitas en sábado</span><b>10:00 – 13:00</b></div>
     </div>
   </div>
+  <button class="fach" data-full="img/enjambre-fachada.jpg" data-t="Fachada de enjambre"><img src="img/m/enjambre-fachada.jpg" alt="Fachada de enjambre en San Fernando 303, Col. La Martinica" loading="lazy" width="600" height="800"></button>
 </div></section>
 
 <section class="sec visit" id="visita"><div class="wrap">
@@ -229,6 +290,8 @@ footer a{color:#fff}
   </form>
 </div></section>
 </main>
+
+<dialog id="lb" aria-label="Foto ampliada"><div class="lbi"><img id="lbimg" alt=""><div class="lbbar"><b id="lbt"></b><span><button id="lbp" aria-label="Foto anterior">‹</button><button id="lbn" aria-label="Foto siguiente">›</button><button id="lbc" aria-label="Cerrar">Cerrar</button></span></div></div></dialog>
 
 <footer><div class="wrap">
   <div><a class="logo" href="#inicio" aria-label="enjambre, inicio">en<span class="j">ȷ<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/></svg></span>ambre</a>
@@ -263,6 +326,38 @@ jun:'<path d="M14 21h20v7H14zM18 21v-4M24 21v-4M30 21v-4M18 28v4M24 28v4M30 28v4
 app:'<path d="M19 11h10a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2zM21 18h6M21 23h6M21 28h3"/>'};
 const inc=[['luz','Luz','Incluida en tu renta, sin recibos aparte.'],['wifi','Internet','Conectado desde el primer día.'],['limp','Limpieza','Áreas comunes y baños siempre limpios.'],['rec','Recepción','Alguien recibe a tus clientes y visitas.'],['coc','Cocina','Para tu café, tu comida y la plática del día.'],['ban','Baños','Compartidos y bien cuidados.'],['jun','Sala de juntas','2 horas al mes incluidas; si necesitas más, se agendan aparte.'],['app','App con IA para tu agenda','Incluida para inquilinos de enjambre.']];
 document.getElementById('rows').innerHTML=inc.map(([k,t,p])=>`<div class="row"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${HX}${ic[k]}</svg><h3>${t}</h3><p>${p}</p></div>`).join('');
+
+/* oficinas disponibles (datos del sitio de JEGAR) */
+const OF=[[1,'7.90','Planta baja','',6000],[2,'9.45','Planta baja','',6500],[3,'7.65','Planta baja','Ventana que abre',5500],[4,'8.25','Planta baja','',6000],[6,'8.40','Planta baja','',6000],[7,'9.40','Planta baja','',6500],[10,'8.20','Planta alta','',6000],[11,'21.30','Planta alta','Ventanal',13000],[12,'28.50','Planta alta','Ventanal',16000],[13,'17.30','Planta alta','Ventana que abre',10500],[15,'23.00','Planta alta','Ventana a la calle',13500],[16,'21.00','Planta alta','Ventana a la calle',12500]];
+const FREE=new Set(OF.map(o=>o[0]));
+document.getElementById('nfree').textContent=OF.length;
+const money=n=>'$'+n.toLocaleString('es-MX');
+const cardsEl=document.getElementById('cards');
+cardsEl.innerHTML=OF.map(([n,m,pl,x,pr])=>`<article class="card" id="of-${n}" data-pl="${pl}">
+  <button class="ph" data-full="img/san-fernando-303-oficina-${n}.jpg" data-t="Oficina ${n} · ${m} m²" aria-label="Ver foto grande de la oficina ${n}"><img src="img/m/san-fernando-303-oficina-${n}.jpg" alt="Oficina ${n} de enjambre, ${m} m², ${pl.toLowerCase()}" loading="lazy" width="600" height="800"><span class="num">${String(n).padStart(2,'0')}</span></button>
+  <div class="row1"><h3>oficina ${n}</h3><span class="pr">${money(pr)} <small>/ mes</small></span></div>
+  <p class="meta">${m} m² · ${pl}${x?' · '+x:''}</p>
+  <a class="btn" data-of="${n}" href="#">Preguntar por la ${n}</a></article>`).join('');
+cardsEl.querySelectorAll('[data-of]').forEach(a=>{const o=OF.find(z=>z[0]===+a.dataset.of);setWa(a,`Hola, me interesa la oficina ${o[0]} de enjambre coworking (${o[1]} m², ${o[2].toLowerCase()}, ${money(o[4])} al mes). ¿Sigue disponible? Me gustaría verla.`)});
+const filt=[...document.querySelectorAll('.filt button')];
+const applyF=f=>{filt.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));cardsEl.querySelectorAll('.card').forEach(c=>c.hidden=!!f&&c.dataset.pl!==f)};
+filt.forEach(b=>b.addEventListener('click',()=>applyF(b.dataset.f)));
+let flashT;
+const showCard=i=>{const c=document.getElementById('of-'+i);if(!c)return;if(c.hidden)applyF('');c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  document.querySelectorAll('.card.flash').forEach(x=>x.classList.remove('flash'));c.classList.add('flash');clearTimeout(flashT);flashT=setTimeout(()=>c.classList.remove('flash'),2200)};
+
+/* visor de fotos */
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbt=document.getElementById('lbt');
+let gal=[],gi=0;
+const showLb=()=>{const b=gal[gi];lbimg.src=b.dataset.full;lbimg.alt=b.dataset.t;lbt.textContent=b.dataset.t};
+const openLb=btn=>{gal=[...document.querySelectorAll('[data-full]')].filter(b=>!b.closest('[hidden]'));gi=gal.indexOf(btn);showLb();if(lb.showModal)lb.showModal();else lb.setAttribute('open','')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-full]');if(b){e.preventDefault();openLb(b)}});
+const mv=d=>{gi=(gi+d+gal.length)%gal.length;showLb()};
+document.getElementById('lbp').addEventListener('click',()=>mv(-1));
+document.getElementById('lbn').addEventListener('click',()=>mv(1));
+document.getElementById('lbc').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1)});
 
 /* panal del hero */
 const R=46,w=Math.sqrt(3)*R,rows=[4,3,4,3,2],cells=[];let n=1;
@@ -304,8 +399,10 @@ const fly=i=>{
 place(pos);
 setTimeout(()=>{els('.cell').forEach(e=>e.style.transitionDelay='0ms');els('.cnum').forEach(e=>e.style.transitionDelay='0ms');fly(cur)},rm?0:1300);
 let lastHover=-1e9;
-els('.cell').forEach(p=>p.addEventListener('pointerenter',()=>{lastHover=performance.now();const i=+p.dataset.i;if(i!==cur||flying)fly(i)}));
-if(!rm)setInterval(()=>{if(document.hidden||flying||performance.now()-lastHover<5000)return;let k;do{k=1+Math.floor(Math.random()*16)}while(k===cur);fly(k)},4200);
+els('.cell').forEach(p=>{const i=+p.dataset.i;if(!FREE.has(i)){p.classList.add('taken');comb.querySelector(`.cnum[data-i="${i}"]`).classList.add('taken');return}
+  p.addEventListener('pointerenter',()=>{lastHover=performance.now();if(i!==cur||flying)fly(i)});
+  p.addEventListener('click',()=>{lastHover=performance.now();showCard(i)})});
+if(!rm)setInterval(()=>{if(document.hidden||flying||performance.now()-lastHover<5000)return;let k;const L=[...FREE].filter(x=>x!==cur);k=L[Math.floor(Math.random()*L.length)];fly(k)},4200);
 
 /* selector amueblada / sin amueblar */
 const opts=[
