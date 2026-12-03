@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>enjambre · coworking en León</title>
+<meta name="description" content="Oficinas privadas en coworking en León, Gto. Luz, internet, limpieza, recepción, cocina y sala de juntas incluidos. San Fernando 303, Col. La Martinica.">
+<meta property="og:title" content="enjambre · coworking y centro de negocios en León">
+<meta property="og:description" content="Tu oficina privada con todo incluido en La Martinica, León.">
+<meta name="theme-color" content="#F2B41E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: coworking cercano y ordenado — directo, cálido, sin palabrería corporativa.
+   IDEA: la colmena — 16 celdas = 16 oficinas; la tuya es la que se enciende en miel.
+   PICTURE: panal de 16 celdas que se arma al cargar y enciende una; el logo vive en la j.
+   COLOUR and TYPE: miel #F2B41E dominante en el hero, grafito #1E1F22 de apoyo, blanco de respiro; DM Sans (la del logo) en minúsculas.
+   LAYOUT: una sección por pantalla; hero miel, incluidos en filas, selector amueblada/sin amueblar en banda grafito, dirección como momento tipográfico, formulario a WhatsApp. */
+:root{color-scheme:light dark;
+--honey:#F2B41E;--honey-2:#FFC93D;--graph:#1E1F22;--graph-2:#2A2C30;
+--bg:light-dark(#ffffff,#141416);--bg2:light-dark(#F6F5F2,#1A1B1E);
+--ink:light-dark(#1E1F22,#EDEDEB);--mute:light-dark(#5B5E64,#A3A6AC);--line:light-dark(#E4E3DF,#2C2E33);
+--out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;scrollbar-color:var(--honey) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;caret-color:var(--honey)}
+::selection{background:var(--honey);color:var(--graph)}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,84px)}h2{font-size:clamp(32px,4.4vw,56px)}h3{font-size:22px;letter-spacing:-.015em;line-height:1.2}
+p{margin:0;text-wrap:pretty}a{color:inherit;text-underline-offset:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
+.sec{padding:clamp(72px,11vw,140px) 0}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--mute);max-width:56ch}
+:focus-visible{outline:3px solid var(--honey);outline-offset:3px;border-radius:10px}
+/* logo */
+.logo{font-weight:700;letter-spacing:-.045em;line-height:1;text-decoration:none;display:inline-flex;align-items:baseline;white-space:nowrap}
+.logo .j{position:relative;display:inline-block}
+.logo .j svg{position:absolute;width:.3em;height:.3em;left:50%;top:-.08em;transform:translateX(-38%)}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--honey) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);transition:background-color .3s ease,box-shadow .3s ease}
+nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+nav .logo{font-size:30px;color:var(--graph)}
+nav.solid .logo{color:var(--ink)}
+nav .logo .j svg polygon{fill:var(--graph);transition:fill .3s ease}
+nav.solid .logo .j svg polygon{fill:var(--honey)}
+.nl{display:flex;align-items:center;gap:28px}
+.nl a:not(.btn){text-decoration:none;font-weight:500;font-size:16px;color:var(--graph);opacity:.78;transition:opacity .2s ease}
+nav.solid .nl a:not(.btn){color:var(--ink)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;border:0;font:700 17px "DM Sans",sans-serif;letter-spacing:-.01em;text-decoration:none;cursor:pointer;background:var(--graph);color:#fff;transition:transform .16s var(--out),background-color .2s ease,box-shadow .2s ease}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.line{background:transparent;color:var(--graph);box-shadow:inset 0 0 0 2px var(--graph)}
+.btn.honey{background:var(--honey);color:var(--graph)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px;border-radius:12px}
+@media (hover:hover) and (pointer:fine){
+ .nl a:not(.btn):hover{opacity:1}
+ .btn:hover{background:#000;box-shadow:0 10px 24px -12px rgba(0,0,0,.55)}
+ .btn.line:hover{background:var(--graph);color:#fff}
+ .btn.honey:hover{background:var(--honey-2)}
+ .row:hover .ico{transform:rotate(30deg)}
+}
+/* hero */
+.hero{background:var(--honey);color:var(--graph);min-height:calc(100svh - 72px);display:grid;align-items:center;padding:clamp(40px,6vw,72px) 0 clamp(56px,7vw,96px);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center;width:100%}
+.hero h1{max-width:13ch}
+.hero p.lead{color:color-mix(in srgb,var(--graph) 80%,var(--honey));margin-top:24px;max-width:44ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.hero .fact{margin-top:40px;display:flex;gap:10px 28px;flex-wrap:wrap;font-weight:500;font-size:16px}
+.hero .fact span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.hero .fact svg{width:12px;height:12px}
+[data-enter]{opacity:0;transform:translateY(16px);filter:blur(4px);transition:opacity .9s var(--out),transform .9s var(--out),filter .9s var(--out)}
+.ready [data-enter]{opacity:1;transform:none;filter:none}
+.comb{width:100%;max-width:520px;justify-self:center;aspect-ratio:1/1.02}
+.comb svg{width:100%;height:100%;overflow:visible}
+.cell{fill:none;stroke:var(--graph);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.86);transition:opacity .6s var(--out),transform .6s var(--out),fill .45s ease}
+.ready .cell{opacity:.9;transform:none}
+.cell.on{fill:var(--graph);opacity:1}
+.cnum{font:700 15px "DM Sans",sans-serif;fill:var(--graph);text-anchor:middle;dominant-baseline:central;opacity:0;transition:opacity .6s ease,fill .45s ease;pointer-events:none}
+.ready .cnum{opacity:.55}
+.cnum.on{fill:var(--honey);opacity:1}
+.you{font:700 13px "DM Sans",sans-serif;fill:var(--honey);text-anchor:middle;opacity:0;transition:opacity .45s ease}
+.you.on{opacity:1}
+/* incluye */
+.inc .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.inc h2{position:sticky;top:120px}
+.inc h2+p{margin-top:20px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:21px}
+.row p{color:var(--mute);font-size:16px}
+.ico{width:40px;height:40px;transition:transform .5s var(--out)}
+.ico polygon{fill:var(--honey)}
+.ico path{fill:none;stroke:var(--graph);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* opciones */
+.opt{background:var(--graph);color:#fff}
+.opt .lead{color:#B9BBC0}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;position:relative;margin-top:40px;background:var(--graph-2);border-radius:16px;padding:6px}
+.seg button{position:relative;z-index:1;min-height:52px;padding:0 26px;border:0;background:none;color:#B9BBC0;font:700 17px "DM Sans",sans-serif;cursor:pointer;border-radius:12px;transition:color .25s ease}
+.seg button[aria-selected=true]{color:var(--graph)}
+.seg i{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);background:var(--honey);border-radius:12px;transition:transform .35s var(--inout)}
+.seg[data-v="1"] i{transform:translateX(100%)}
+.pane{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);margin-top:48px;align-items:start}
+.pane .big{font-size:clamp(26px,3vw,38px);font-weight:700;letter-spacing:-.025em;line-height:1.15;transition:filter .2s ease,opacity .2s ease}
+.pane ul{margin:0;padding:0;list-style:none;display:grid;gap:16px;transition:filter .2s ease,opacity .2s ease}
+.pane li{display:grid;grid-template-columns:18px 1fr;gap:14px;color:#D6D7DA}
+.pane li svg{margin-top:6px;width:14px;height:14px}
+.swap .big,.swap ul{filter:blur(3px);opacity:.25}
+.opt .cta{margin-top:48px}
+/* ubicación */
+.loc{background:var(--bg2)}
+.addr{font-size:clamp(52px,10.5vw,148px);font-weight:700;letter-spacing:-.04em;line-height:.95;margin:0}
+.addr span{color:var(--honey)}
+.locg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(36px,5vw,64px);align-items:end}
+.hours{display:grid}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:18px}
+.hours div:first-child{border-top:1px solid var(--line)}
+.hours b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.loc .btn.line{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+@media (hover:hover) and (pointer:fine){.loc .btn.line:hover{background:var(--ink);color:var(--bg)}}
+/* form */
+.visit .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
+form{display:grid;gap:18px}
+label{display:grid;gap:8px;font-weight:500;font-size:15px}
+input,select{font:17px "DM Sans",sans-serif;min-height:54px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%;accent-color:var(--honey);transition:border-color .2s ease,box-shadow .2s ease}
+input:focus,select:focus{outline:none;border-color:var(--honey);box-shadow:0 0 0 4px color-mix(in srgb,var(--honey) 28%,transparent)}
+input[aria-invalid=true]{border-color:#C2410C}
+.err{color:#C2410C;font-size:14px;min-height:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.visit .btn{width:100%;margin-top:6px}
+.note{font-size:14px;color:var(--mute)}
+.visit .note b{color:var(--ink)}
+/* footer */
+footer{background:var(--graph);color:#B9BBC0;padding:56px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap}
+footer .logo{font-size:44px;color:#fff}
+footer .logo .j svg polygon{fill:var(--honey)}
+footer p{font-size:15px}
+footer a{color:#fff}
+.wa{position:fixed;right:20px;bottom:20px;z-index:20;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 28px -10px rgba(0,0,0,.5);transition:transform .16s var(--out)}
+.wa:active{transform:scale(.94)}.wa svg{width:30px;height:30px;fill:#fff}
+@media (max-width:900px){.nl a:not(.btn){display:none}.inc .wrap,.visit .wrap,.pane,.locg{grid-template-columns:minmax(0,1fr)}.inc h2{position:static}}
+@media (max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.comb{max-width:360px;order:-1}.hero{min-height:auto}.row{grid-template-columns:40px minmax(0,1fr)}.row p{grid-column:2}}
+@media (max-width:520px){.two{grid-template-columns:minmax(0,1fr)}.hero .cta .btn,.opt .cta .btn{width:100%}.seg{display:grid;width:100%}.seg button{padding:0 10px}nav .logo{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*,[data-enter],.cell{transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#inicio" aria-label="enjambre, inicio">en<span class="j">ȷ<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/></svg></span>ambre</a>
+  <div class="nl"><a href="#incluye">Qué incluye</a><a href="#oficinas">Oficinas</a><a href="#ubicacion">Ubicación</a>
+    <a class="btn sm" data-wa href="#">Cotizar por WhatsApp</a></div>
+</div></nav>
+
+<main>
+<section class="hero" id="inicio"><div class="wrap">
+  <div data-enter>
+    <h1>oficinas privadas en coworking, en León</h1>
+    <p class="lead">Rentas tu propia oficina dentro de enjambre y llegas a trabajar: la luz, el internet, la limpieza, la recepción, la cocina y la sala de juntas ya están cubiertos.</p>
+    <div class="cta">
+      <a class="btn" data-wa href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Cotizar por WhatsApp</a>
+      <a class="btn line" href="#visita">Agendar una visita</a>
+    </div>
+    <div class="fact">
+      <span><svg viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#1E1F22"/></svg>16 oficinas privadas</span>
+      <span><svg viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#1E1F22"/></svg>Col. La Martinica</span>
+      <span><svg viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#1E1F22"/></svg>Amueblada o sin amueblar</span>
+    </div>
+  </div>
+  <div class="comb" id="comb" role="img" aria-label="Panal de 16 celdas, una por cada oficina de enjambre; una celda encendida representa tu oficina"></div>
+</div></section>
+
+<section class="sec inc" id="incluye"><div class="wrap">
+  <div><h2>una renta, todo resuelto</h2><p class="lead">Sin contratos de luz ni de internet, sin buscar quién limpie. Pagas tu oficina y lo demás ya funciona.</p></div>
+  <div class="rows" id="rows"></div>
+</div></section>
+
+<section class="sec opt" id="oficinas"><div class="wrap">
+  <h2>tu oficina, como la necesitas</h2>
+  <p class="lead" style="margin-top:20px">Tenemos oficinas amuebladas y sin amueblar. Dinos cuál te late y te enseñamos las que están libres.</p>
+  <div class="seg" id="seg" role="tablist" aria-label="Tipo de oficina" data-v="0"><i aria-hidden="true"></i>
+    <button role="tab" id="t0" aria-selected="true" aria-controls="pane">Amueblada</button>
+    <button role="tab" id="t1" aria-selected="false" aria-controls="pane" tabindex="-1">Sin amueblar</button>
+  </div>
+  <div class="pane" id="pane" role="tabpanel" aria-live="polite">
+    <p class="big" id="pbig"></p>
+    <ul id="plist"></ul>
+  </div>
+  <div class="cta"><a class="btn honey" data-wa id="optwa" href="#">Preguntar por una oficina amueblada</a></div>
+</div></section>
+
+<section class="sec loc" id="ubicacion"><div class="wrap">
+  <h2 class="addr">san fernando <span>303</span></h2>
+  <div class="locg">
+    <div>
+      <p class="lead">Col. La Martinica, León, Guanajuato. Una zona tranquila para concentrarte y cómoda para recibir a tus clientes.</p>
+      <p style="margin-top:28px"><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=San+Fernando+303+La+Martinica+Le%C3%B3n+Guanajuato" target="_blank" rel="noopener">Cómo llegar</a></p>
+    </div>
+    <div class="hours">
+      <div><span>Visitas de lunes a viernes</span><b>9:30 – 17:00</b></div>
+      <div><span>Visitas en sábado</span><b>10:00 – 13:00</b></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec visit" id="visita"><div class="wrap">
+  <div><h2>ven a conocer tu oficina</h2><p class="lead" style="margin-top:20px">Déjanos tus datos y elige el día. Te mandamos la confirmación por WhatsApp.</p></div>
+  <form id="f" novalidate>
+    <label for="n">Nombre<input id="n" autocomplete="name" placeholder="¿Cómo te llamas?" aria-describedby="ne"></label>
+    <p class="err" id="ne" role="alert"></p>
+    <div class="two">
+      <label for="g">Empresa o giro<input id="g" placeholder="Ej. despacho contable"></label>
+      <label for="p">Personas en tu equipo<input id="p" inputmode="numeric" placeholder="Ej. 3"></label>
+    </div>
+    <div class="two">
+      <label for="t">Tipo de oficina<select id="t"><option>Todavía no sé</option><option>Amueblada</option><option>Sin amueblar</option></select></label>
+      <label for="d">Día para visitar<input id="d" type="date"></label>
+    </div>
+    <button class="btn honey" type="submit">Mandar mis datos por WhatsApp</button>
+    <p class="note">Se abre WhatsApp con tu mensaje escrito; solo presiona enviar. ¿Prefieres escribir tú? <b>477 397 7315</b></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#inicio" aria-label="enjambre, inicio">en<span class="j">ȷ<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/></svg></span>ambre</a>
+  <p style="margin-top:10px">coworking · centro de negocios</p></div>
+  <p>San Fernando 303, Col. La Martinica, León, Gto.<br>WhatsApp 477 397 7315 · Un espacio de <a href="https://grupojegar.com" target="_blank" rel="noopener">Inmobiliaria JEGAR</a></p>
+</div></footer>
+
+<a class="wa" data-wa href="#" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+{
+const PHONE='524773977315';
+const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
+const setWa=(a,t)=>{a.href=wa(t);a.target='_blank';a.rel='noopener'};
+document.querySelectorAll('[data-wa]').forEach(a=>setWa(a,'Hola, me interesa rentar una oficina en enjambre coworking. ¿Me pasan informes?'));
+
+/* nav: miel sobre el hero, blanco después */
+const nav=document.getElementById('nav'),hero=document.getElementById('inicio');
+const navObs=new IntersectionObserver(([e])=>nav.classList.toggle('solid',!e.isIntersecting),{rootMargin:'-72px 0px 0px 0px'});
+navObs.observe(hero);
+
+/* incluidos */
+const HX='<polygon points="24,2 44,13.5 44,34.5 24,46 4,34.5 4,13.5"/>';
+const ic={
+luz:'<path d="M26 11l-8 13h7l-2 10 8-13h-7z"/>',
+wifi:'<path d="M13 21a16 16 0 0 1 22 0M17 25.5a10 10 0 0 1 14 0M21 30a4 4 0 0 1 6 0"/>',
+limp:'<path d="M24 11v11M18 22h12l1.5 13h-15z"/>',
+rec:'<path d="M13 33h22M16 33v-7h16v7M20 26v-3a4 4 0 0 1 8 0v3"/>',
+coc:'<path d="M18 12v9a3 3 0 0 0 6 0v-9M21 21v13M30 12c-2.5 3-2.5 7 0 9v13"/>',
+ban:'<path d="M15 24h18v2a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6zM18 24v-8a3 3 0 0 1 5-2"/>',
+jun:'<path d="M14 21h20v7H14zM18 21v-4M24 21v-4M30 21v-4M18 28v4M24 28v4M30 28v4"/>',
+app:'<path d="M19 11h10a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2zM21 18h6M21 23h6M21 28h3"/>'};
+const inc=[['luz','Luz','Incluida en tu renta, sin recibos aparte.'],['wifi','Internet','Conectado desde el primer día.'],['limp','Limpieza','Áreas comunes y baños siempre limpios.'],['rec','Recepción','Alguien recibe a tus clientes y visitas.'],['coc','Cocina','Para tu café, tu comida y la plática del día.'],['ban','Baños','Compartidos y bien cuidados.'],['jun','Sala de juntas','2 horas al mes incluidas; si necesitas más, se agendan aparte.'],['app','App con IA para tu agenda','Incluida para inquilinos de enjambre.']];
+document.getElementById('rows').innerHTML=inc.map(([k,t,p])=>`<div class="row"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${HX}${ic[k]}</svg><h3>${t}</h3><p>${p}</p></div>`).join('');
+
+/* panal del hero */
+const R=46,w=Math.sqrt(3)*R,rows=[4,3,4,3,2],cells=[];let n=1;
+rows.forEach((c,ri)=>{const off=(4-c)*w/2;for(let i=0;i<c;i++)cells.push({x:off+i*w+w/2,y:ri*R*1.5+R,n:n++})});
+const hex=(x,y,r)=>{let p=[];for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-90);p.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1))}return p.join(' ')};
+const W=4*w,H=(rows.length-1)*R*1.5+2*R;
+const delays=[0,40,90,30,110,60,150,80,20,130,70,170,100,50,140,120];
+const comb=document.getElementById('comb');
+comb.innerHTML=`<svg viewBox="-6 -6 ${W+12} ${H+12}">${cells.map((c,i)=>`<g><polygon class="cell" data-i="${c.n}" style="transition-delay:${200+delays[i]*2}ms" points="${hex(c.x,c.y,R-4)}"/><text class="cnum" data-i="${c.n}" style="transition-delay:${300+delays[i]*2}ms" x="${c.x}" y="${c.y-5}">${String(c.n).padStart(2,'0')}</text><text class="you" data-i="${c.n}" x="${c.x}" y="${c.y+15}">la tuya</text></g>`).join('')}</svg>`;
+const els=s=>[...comb.querySelectorAll(s)];
+const light=i=>['.cell','.cnum','.you'].forEach(s=>els(s).forEach(e=>e.classList.toggle('on',+e.dataset.i===i)));
+let cur=7;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
+setTimeout(()=>{els('.cell').forEach(e=>e.style.transitionDelay='0ms');els('.cnum').forEach(e=>e.style.transitionDelay='0ms');light(cur)},rm?0:1300);
+els('.cell').forEach(p=>p.addEventListener('pointerenter',()=>{cur=+p.dataset.i;light(cur)}));
+
+/* selector amueblada / sin amueblar */
+const opts=[
+ {big:'Llegas con tu laptop y empiezas ese mismo día.',li:['Escritorio y sillas listos','Ideal para despachos, consultorías y equipos pequeños','Sin gastar en muebles para arrancar'],cta:'Preguntar por una oficina amueblada',msg:'Hola, me interesa una oficina AMUEBLADA en enjambre coworking. ¿Cuáles tienen disponibles?'},
+ {big:'Traes tus muebles y la armas a tu estilo.',li:['El espacio lo acomodas a tu manera','Ideal si ya tienes mobiliario o una imagen de marca','Los mismos servicios incluidos'],cta:'Preguntar por una oficina sin amueblar',msg:'Hola, me interesa una oficina SIN AMUEBLAR en enjambre coworking. ¿Cuáles tienen disponibles?'}];
+const seg=document.getElementById('seg'),pane=document.getElementById('pane'),tabs=[document.getElementById('t0'),document.getElementById('t1')];
+const pbig=document.getElementById('pbig'),plist=document.getElementById('plist'),optwa=document.getElementById('optwa');
+const tick='<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#F2B41E"/></svg>';
+const fill=v=>{const o=opts[v];pbig.textContent=o.big;plist.innerHTML=o.li.map(t=>`<li>${tick}<span>${t}</span></li>`).join('');optwa.textContent=o.cta;setWa(optwa,o.msg)};
+let sv=0,swapT;
+const pick=v=>{if(v===sv)return;sv=v;seg.dataset.v=v;tabs.forEach((b,i)=>{b.setAttribute('aria-selected',i===v);b.tabIndex=i===v?0:-1});
+  if(rm){fill(v);return}pane.classList.add('swap');clearTimeout(swapT);swapT=setTimeout(()=>{fill(v);pane.classList.remove('swap')},180)};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const j=1-i;pick(j);tabs[j].focus();e.preventDefault()}})});
+fill(0);
+
+/* formulario a WhatsApp */
+const $=id=>document.getElementById(id);
+const t=new Date();$('d').min=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+const fmt=v=>{const[y,m,d]=v.split('-');return`${d}/${m}/${y}`};
+let link=null;
+$('f').addEventListener('submit',e=>{e.preventDefault();
+  const name=$('n').value.trim();
+  if(!name){$('n').setAttribute('aria-invalid','true');$('ne').textContent='Escribe tu nombre para saber a quién confirmarle.';$('n').focus();return}
+  $('n').removeAttribute('aria-invalid');$('ne').textContent='';
+  const L=['Hola, quiero agendar una visita a enjambre coworking.','Nombre: '+name];
+  if($('g').value.trim())L.push('Empresa o giro: '+$('g').value.trim());
+  if($('p').value.trim())L.push('Personas: '+$('p').value.trim());
+  L.push('Tipo de oficina: '+$('t').value);
+  if($('d').value)L.push('Día para visitar: '+fmt($('d').value));
+  if(!link){link=document.createElement('a');link.target='_blank';link.rel='noopener';link.style.display='none';document.body.append(link)}
+  link.href=wa(L.join('\n'));link.click()});
+$('n').addEventListener('input',()=>{if($('n').value.trim()){$('n').removeAttribute('aria-invalid');$('ne').textContent=''}});
+}
+</script>
+</body>
+</html>

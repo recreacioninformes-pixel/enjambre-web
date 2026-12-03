@@ -1,2 +1,5 @@
-# enjambre-web
-Landing page de enjambre · coworking y centro de negcios en León
+# enjambre · coworking y centro de negocios
+
+Landing page de enjambre (San Fernando 303, Col. La Martinica, León, Gto.). Sitio estático: `index.html`.
+
+Logos oficiales en `logos/`.
