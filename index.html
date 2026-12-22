@@ -246,7 +246,7 @@ footer a{color:#fff}
       <a class="btn line" href="#visita">Agendar una visita</a>
     </div>
     <div class="fact">
-      <span><svg viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#1E1F22"/></svg><em><b id="nfree">12</b> oficinas disponibles</em></span>
+      <span><svg viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#1E1F22"/></svg><em><b id="nfree">11</b> oficinas disponibles</em></span>
       <span><svg viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#1E1F22"/></svg>Desde $5,500 al mes</span>
       <span><svg viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#1E1F22"/></svg>Col. La Martinica</span>
     </div>
@@ -359,7 +359,7 @@ const inc=[['luz','Luz','Incluida en tu renta, sin recibos aparte.'],['wifi','In
 document.getElementById('rows').innerHTML=inc.map(([k,t,p])=>`<div class="row"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${HX}${ic[k]}</svg><h3>${t}</h3><p>${p}</p></div>`).join('');
 
 /* oficinas disponibles (datos del sitio de JEGAR) */
-const OF=[[1,'7.90','Planta baja','',6000],[2,'9.45','Planta baja','',6500],[3,'7.65','Planta baja','Ventana que abre',5500],[4,'8.25','Planta baja','',6000],[6,'8.40','Planta baja','',6000],[7,'9.40','Planta baja','',6500],[10,'8.20','Planta alta','',6000],[11,'21.30','Planta alta','Ventanal',13000],[12,'28.50','Planta alta','Ventanal',16000],[13,'17.30','Planta alta','Ventana que abre',10500],[15,'23.00','Planta alta','Ventana a la calle',13500],[16,'21.00','Planta alta','Ventana a la calle',12500]];
+const OF=[[1,'7.90','Planta baja','',6000],[2,'9.45','Planta baja','',6500],[3,'7.65','Planta baja','Ventana que abre',5500],[4,'8.25','Planta baja','',6000],[6,'8.40','Planta baja','',6000],[10,'8.20','Planta alta','',6000],[11,'21.30','Planta alta','Ventanal',13000],[12,'28.50','Planta alta','Ventanal',16000],[13,'17.30','Planta alta','Ventana que abre',10500],[15,'23.00','Planta alta','Ventana a la calle',13500],[16,'21.00','Planta alta','Ventana a la calle',12500]];
 const FREE=new Set(OF.map(o=>o[0]));
 document.getElementById('nfree').textContent=OF.length;
 const money=n=>'$'+n.toLocaleString('es-MX');
